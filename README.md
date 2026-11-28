@@ -1,30 +1,34 @@
-# Nova Client 0.3 — lightweight Minecraft Java launcher
+# Nova Client
 
-Nova Client is an independent Tauri 2 desktop launcher prototype with a JavaScript/Vite interface and Rust game-launching backend.
+**An experimental desktop launcher for Minecraft: Java Edition, built with Tauri 2, Vite, JavaScript, and Rust.**
 
-## Included in this source snapshot
+[![Build](https://github.com/sahilsingh549736-ui/nova-client/actions/workflows/build.yml/badge.svg)](https://github.com/sahilsingh549736-ui/nova-client/actions/workflows/build.yml)
 
-- Microsoft device-code sign-in through the CrustCore authenticator; the app does not request or store a Microsoft password.
-- Local guest display profiles for personalising the launcher without signing in. Guest profiles cannot authenticate, join online-mode servers as a player, or launch Minecraft.
-- Minecraft Java release metadata and scanning of existing local version folders.
-- Vanilla, Fabric, Forge, NeoForge, Quilt and Legacy Fabric launch profiles.
-- A Fabric-focused optional performance mod preset.
-- Manual JAR mod management and Modrinth search/install for compatible loaders.
-- Server status lookup through mcsrvstat.us.
-- Skin upload and equip/hide controls for cosmetics already owned by the signed-in Minecraft account.
-- Low-memory launch presets (512 MB minimum; 1.5 GB default maximum), three concurrent downloads and a 1280×720 game window.
+> **Project status:** Early prototype. Nova Client is not yet a verified, stable release. The repository contains source code; do not treat it as a tested installer.
 
-## Important limitations
+Nova Client brings Minecraft version discovery, mod-loader profiles, mod management, account sign-in, and server-status checks into one desktop application. The project is actively experimental, and some features still need native-build and real-game verification.
 
-This is **source code, not a tested release installer**. It has not yet passed a successful native build or end-to-end Minecraft launch test. Microsoft sign-in, loader installation, profile APIs and game launching need real-device verification.
+## Feature highlights
 
-The account session is held in process memory only and is not persisted securely between app restarts. Modrinth dependency chains are not resolved as complete modpacks. Existing game-root reuse is best-effort and does not import every third-party launcher's metadata. FPS depends on the PC, drivers, Java runtime, Minecraft version, render distance and mods; Nova cannot guarantee a target FPS.
+- **Microsoft account sign-in:** Uses a device-code flow through the CrustCore authenticator. Nova does not ask you to enter your Microsoft password inside the app.
+- **Guest display profile:** Lets you personalise the launcher without signing in. Guest mode is for the launcher interface only; it cannot authenticate or launch Minecraft.
+- **Minecraft version discovery:** Reads Minecraft Java release metadata and scans existing local version folders.
+- **Mod-loader profiles:** Includes Vanilla, Fabric, Forge, NeoForge, Quilt, and Legacy Fabric profile options.
+- **Mod management:** Supports manual JAR mod management and Modrinth search/install for compatible loaders.
+- **Optional performance preset:** Includes a Fabric-focused performance-mod preset.
+- **Server status:** Looks up server status through mcsrvstat.us.
+- **Skin controls:** Provides upload and equip/hide controls for cosmetics already owned by the signed-in Minecraft account.
+- **Conservative launch defaults:** Uses a 512 MB minimum memory setting, a 1.5 GB default maximum, up to three concurrent downloads, and a 1280×720 game window.
 
-Only legitimate Microsoft authentication and Java Edition ownership are supported. No cracked/offline mode or ownership bypass is included.
+## Screenshots and demo
 
-## Build on Arch Linux
+Screenshots and a demo GIF are **not available in the repository yet**. We will add genuine application captures after a repeatable native build and first-launch flow have been verified. No mock screenshots are used here.
 
-Install prerequisites:
+## Build from source
+
+### Arch Linux
+
+Install the system dependencies:
 
 ```bash
 sudo pacman -Syu
@@ -32,7 +36,7 @@ sudo pacman -S --needed base-devel curl wget file openssl webkit2gtk-4.1 gtk3 li
 rustup default stable
 ```
 
-Clone and build:
+Clone the repository and start the development build:
 
 ```bash
 git clone https://github.com/sahilsingh549736-ui/nova-client.git
@@ -41,18 +45,54 @@ npm install
 npm run tauri dev
 ```
 
-Create a Linux package:
+Create a native package:
 
 ```bash
 npm run tauri build
 ```
 
-Tauri build output is placed under `src-tauri/target/release/bundle/`.
+Tauri build output is written under `src-tauri/target/release/bundle/`.
 
-## Windows and macOS
+### Windows and macOS
 
-Build natively on each operating system with Node.js 22+, Rust stable, and the official Tauri prerequisites. The GitHub Actions workflow attempts Linux, Windows and macOS builds on pushes to `main`; artifacts are published only when each build job succeeds.
+Build natively on the target operating system. The project uses Node.js 22+, stable Rust, and the official Tauri platform prerequisites:
+
+- **Windows:** Microsoft C++ Build Tools and the WebView2 runtime.
+- **macOS:** Xcode Command Line Tools.
+
+Then run:
+
+```bash
+npm install
+npm run tauri dev
+```
+
+For a release package, run `npm run tauri build`.
+
+## Build automation
+
+The GitHub Actions workflow is configured to attempt Linux, Windows, and macOS builds when code is pushed to `main`, when a `v*` tag is pushed, or when the workflow is started manually. Check the [Actions tab](https://github.com/sahilsingh549736-ui/nova-client/actions) for the latest results. Build artifacts are uploaded only when the corresponding build job succeeds.
+
+A configured workflow is not proof that every platform currently builds; check the run result before downloading or distributing an artifact.
+
+## Known limitations
+
+- A successful native build and an end-to-end Minecraft launch have **not yet been verified for this source snapshot**.
+- Microsoft sign-in, loader installation, profile APIs, and game launching still require real-device testing.
+- The account session is held in process memory and is not persisted securely between app restarts.
+- Modrinth dependency chains are not resolved as complete modpacks.
+- Reusing an existing game directory is best-effort and does not import every third-party launcher's metadata.
+- FPS depends on the computer, drivers, Java runtime, Minecraft version, render distance, and mods. Nova cannot guarantee a target frame rate.
+
+## Feedback and contributions
+
+Found a bug or have an idea? Please use the repository's [issue tracker](https://github.com/sahilsingh549736-ui/nova-client/issues). The issue forms help collect the operating system, app version, reproduction steps, and relevant logs.
+
+Before sharing logs, remove access tokens, account details, personal paths, and other private information. Contributions and fixes can be submitted through pull requests.
 
 ## Security and attribution
 
-Never type a Microsoft password into Nova. Authentication should occur on Microsoft's device-login website. Review third-party mods before installing them. Nova is not affiliated with Mojang Studios, Microsoft, Modrinth or mcsrvstat.us.
+- Never enter your Microsoft password into Nova. Authentication should happen on Microsoft's device-login website.
+- Review third-party mods before installing them.
+- Nova Client is an independent project and is not affiliated with Mojang Studios, Microsoft, Modrinth, or mcsrvstat.us.
+- Minecraft: Java Edition ownership is required for legitimate account-based play. Nova does not provide cracked mode or bypass ownership checks.
